@@ -67,15 +67,16 @@ jobs:
       - name: tshark statistics (Wireshark CLI)
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark > /dev/null
+          cp traffic/lab-capture.pcap /tmp/lab-capture.pcap && chmod 644 /tmp/lab-capture.pcap
           tshark -v | head -1 > output/tshark/version.txt
-          tshark -r traffic/lab-capture.pcap -q -z io,phs > output/tshark/protocol-hierarchy.txt
-          tshark -r traffic/lab-capture.pcap -q -z conv,ip > output/tshark/ip-conversations.txt
+          tshark -r /tmp/lab-capture.pcap -q -z io,phs > output/tshark/protocol-hierarchy.txt
+          tshark -r /tmp/lab-capture.pcap -q -z conv,ip > output/tshark/ip-conversations.txt
           for f in "tcp.flags.syn==1 && tcp.flags.ack==0 && ip.src==10.10.20.23" \
                    "http.user_agent contains \"LabBeacon\"" \
                    "dns.qry.name contains \"exfil-lab.test\"" \
                    "http.authorization" \
                    "http.request.method==\"POST\" && ip.dst==198.51.100.200"; do
-            printf '%s\t%s\n' "$(tshark -r traffic/lab-capture.pcap -Y "$f" 2>/dev/null | wc -l)" "$f"
+            printf '%s\t%s\n' "$(tshark -r /tmp/lab-capture.pcap -Y "$f" 2>/dev/null | wc -l)" "$f"
           done > output/tshark/display-filter-counts.tsv
           cat output/tshark/display-filter-counts.tsv
       - name: Correlate and report
@@ -83,6 +84,11 @@ jobs:
           pip install -e .
           nsmlab analyze --suricata output/suricata --zeek output/zeek --et output/suricata-et --out output/report
           nsmlab check output/report/findings.json expected.json
+      - name: Evidence bundle (base64 tar.gz in the log, for archiving outside GitHub)
+        if: always()
+        run: |
+          tar czf /tmp/evidence.tgz output
+          echo "EVIDENCE-BEGIN"; base64 -w0 /tmp/evidence.tgz; echo; echo "EVIDENCE-END"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
