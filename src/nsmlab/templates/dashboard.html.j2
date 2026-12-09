@@ -27,7 +27,7 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 {% for i in d.incidents %}<tr><td class="m">{{ i.id }}</td><td><span class="sev s-{{ i.severity }}">{{ i.severity|upper }}</span></td>
 <td><b>{{ i.title }}</b><br><span class="muted">{{ i.detail }}</span>{% for r in i.reasons %}<br><span class="muted">↑ {{ r }}</span>{% endfor %}</td>
 <td class="m">{{ i.src }} → {{ i.dst }}<br><span class="muted">{{ i.first }}</span></td>
-<td>{% for s in i.sources %}<span class="tag">{{ s }}</span>{% endfor %}<br><span class="muted">{{ i.suricata_alerts|length }} alerts · {{ i.zeek_notices|length }} notices</span></td><td><span class="tag">{{ i.technique }}</span></td></tr>{% endfor %}
+<td>{% for s in i.sources %}<span class="tag">{{ s }}</span>{% endfor %}<br><span class="muted">{{ i.suricata_alerts|length }} alert{{ "s" if i.suricata_alerts|length != 1 }} · {{ i.zeek_notices|length }} notice{{ "s" if i.zeek_notices|length != 1 }}</span></td><td><span class="tag">{{ i.technique }}</span></td></tr>{% endfor %}
 </table>
 <div class="grid">
 <div><h2>Suricata alerts by signature</h2>

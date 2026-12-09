@@ -1,0 +1,3 @@
+{"ts":1796806926.691494,"ts_delta":92.86606407165527,"peer":"zeek","gaps":0,"acks":6,"percent_lost":0.0}
+{"ts":1796807850.383264,"ts_delta":923.6917700767517,"peer":"zeek","gaps":0,"acks":78,"percent_lost":0.0}
+{"ts":1796808361.672636,"ts_delta":511.2893719673157,"peer":"zeek","gaps":0,"acks":151,"percent_lost":0.0}

@@ -1,0 +1,683 @@
+{
+  "tool": "nsmlab 0.1.0",
+  "generated": "2026-12-09 18:01 UTC",
+  "capture": "traffic/lab-capture.pcap",
+  "suricata_version": "7.0.17",
+  "zeek_version": "9.0.2",
+  "et_open": [
+    {
+      "signature": "ET INFO Outgoing Basic Auth Base64 HTTP Password detected unencrypted",
+      "count": 1
+    }
+  ],
+  "et_open_rules": "53746",
+  "counts": {
+    "suricata_events": 633,
+    "suricata_alerts": 25,
+    "zeek_connections": 342,
+    "zeek_dns": 80,
+    "zeek_http": 52,
+    "zeek_notices": 2,
+    "incidents": 5,
+    "by_severity": {
+      "critical": 3,
+      "medium": 2
+    }
+  },
+  "incidents": [
+    {
+      "id": "INC-001",
+      "severity": "critical",
+      "scenario": "S2",
+      "title": "Beaconing to external host",
+      "technique": "T1071.001",
+      "src": "10.10.20.15",
+      "dst": "198.51.100.77:8080",
+      "first": "2026-12-09 09:06:59",
+      "last": "2026-12-09 09:26:01",
+      "detail": "20 connections, mean interval 60.1s, CV 0.034",
+      "sources": [
+        "zeek-behaviour",
+        "suricata"
+      ],
+      "reasons": [
+        "confirmed by 2 independent sources",
+        "same host also shows S3, S5 (C2 + exfiltration chain)"
+      ],
+      "metrics": {
+        "connections": 20,
+        "mean_interval": 60.1,
+        "cv": 0.034
+      },
+      "zeek_uids": [
+        "CxuhIj3Dfk8TEQNOxg",
+        "Cl7lbv2BzDtRw01nle",
+        "Cqdj2TY57APBLPy0h",
+        "CXYFRz1eQY38Te8pPl",
+        "CNnvQJ1RyJU6vA2XFg",
+        "CItYpA3MYa2ZPbrx6d",
+        "CHOynl1B299cWCF2R9",
+        "CpNfgq2MUBJpk32gyb",
+        "C5VPXb17lUO4LEsn4k",
+        "CuUCIb4P1AoR4UEVSi",
+        "C6qKKk22taxFdD3H1f",
+        "CZUEQD4ghxrwI2dmT6",
+        "CsIa3J3E0qxSjDBvBc",
+        "Cd0l3w1IzXbbrnyfGe",
+        "CdeSxR2o4jxOWOCkd9",
+        "CoyGF4MTFnO93ZOoa",
+        "C6s3eB2fhWVC10CE54",
+        "CudDoKczLKkt7Bl0f",
+        "CyqRqUYfyuTmh1fni",
+        "CByPML1HF4Nlb4ptH2"
+      ],
+      "suricata_alerts": [
+        {
+          "time": "2026-12-09T09:06:59.028380+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52000 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:08:00.761768+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52001 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:09:02.393576+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52002 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:10:02.752282+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52003 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:11:00.787588+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52004 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:12:00.961414+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52005 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:13:01.311649+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52006 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:13:58.392618+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52007 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:15:02.585970+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52008 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:15:58.713420+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52009 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:16:58.225339+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52010 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:17:59.756019+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52011 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:18:59.470618+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52012 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:20:02.373932+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52013 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:20:59.210649+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52014 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:22:02.096010+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52015 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:23:02.508331+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52016 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:24:01.809244+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52017 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:25:02.053388+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52018 -> 198.51.100.77:8080"
+        },
+        {
+          "time": "2026-12-09T09:26:01.663636+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:52019 -> 198.51.100.77:8080"
+        }
+      ],
+      "zeek_notices": []
+    },
+    {
+      "id": "INC-002",
+      "severity": "critical",
+      "scenario": "S3",
+      "title": "DNS tunnelling",
+      "technique": "T1071.004",
+      "src": "10.10.20.15",
+      "dst": "exfil-lab.test",
+      "first": "2026-12-09 09:15:00",
+      "last": "2026-12-09 09:15:58",
+      "detail": "40 queries, first-label entropy 4.44 bits/char, ~1300 bytes encoded (base32)",
+      "sources": [
+        "zeek-behaviour",
+        "suricata",
+        "zeek-notice"
+      ],
+      "reasons": [
+        "confirmed by 3 independent sources",
+        "same host also shows S2, S5 (C2 + exfiltration chain)"
+      ],
+      "metrics": {
+        "queries": 40,
+        "entropy": 4.44,
+        "qtypes": [
+          "TXT"
+        ]
+      },
+      "zeek_uids": [
+        "CBd5xJ3zioy4wc80Ek",
+        "CwALcD2g4X4mDhThBi",
+        "C9MUCL2lTqiavKUAga",
+        "CugJid3CVyUoBg3lr7",
+        "CHRkiW3BomDY8ru28",
+        "Cm0SVL1j1yQxRmrS3d",
+        "CbGCTh3DqgWEwSFvmc",
+        "CJN4w9q94e3yZScSe",
+        "CsU8by2He7Sy5M4sL8",
+        "CWANti1KDClxqmXdA2",
+        "C2l1UXUmTgR949fGh",
+        "CWTv9z3DE1YTi3UsF7",
+        "C0A0TW1Ah548nSj8P5",
+        "CA14pm1CCMB8Dwrtv7",
+        "CcgxLJ1myx2lJQbL61",
+        "CMYDo03kF8aJ6m4qa1",
+        "CVtr1rcbZQyLFJeik",
+        "CpzgsLLa0jzlnW90i",
+        "CgZY4E1anX1O3YS883",
+        "C8zyMv1j9k7mh3k5s1"
+      ],
+      "suricata_alerts": [
+        {
+          "time": "2026-12-09T09:15:13.500000+0000",
+          "sid": 9000003,
+          "signature": "NSMLAB long base32 DNS labels, possible DNS tunnelling (>=10 in 60s)",
+          "flow": "10.10.20.15:56452 -> 10.10.20.2:53"
+        }
+      ],
+      "zeek_notices": [
+        {
+          "time": "2026-12-09 09:15:13",
+          "note": "NSMLab::DNS_Tunnel_Suspected",
+          "msg": "10 DNS queries with a first label of >= 40 characters to exfil-lab.test"
+        }
+      ]
+    },
+    {
+      "id": "INC-003",
+      "severity": "critical",
+      "scenario": "S5",
+      "title": "Large upload to external host",
+      "technique": "T1048",
+      "src": "10.10.20.15",
+      "dst": "198.51.100.200:80",
+      "first": "2026-12-09 09:18:00",
+      "last": "2026-12-09 09:18:01",
+      "detail": "3.0 MiB sent, 104 B received, service http",
+      "sources": [
+        "zeek-behaviour",
+        "suricata"
+      ],
+      "reasons": [
+        "confirmed by 2 independent sources",
+        "same host also shows S2, S3 (C2 + exfiltration chain)"
+      ],
+      "metrics": {
+        "bytes_out": 3145914
+      },
+      "zeek_uids": [
+        "CKQoIF4OYLgUQJJQM9"
+      ],
+      "suricata_alerts": [
+        {
+          "time": "2026-12-09T09:18:00.018699+0000",
+          "sid": 9000002,
+          "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+          "flow": "10.10.20.15:53500 -> 198.51.100.200:80"
+        },
+        {
+          "time": "2026-12-09T09:18:00.372475+0000",
+          "sid": 9000005,
+          "signature": "NSMLAB large outbound transfer (>1 MB sent by internal client)",
+          "flow": "10.10.20.15:53500 -> 198.51.100.200:80"
+        }
+      ],
+      "zeek_notices": []
+    },
+    {
+      "id": "INC-004",
+      "severity": "medium",
+      "scenario": "S1",
+      "title": "Port scan",
+      "technique": "T1046",
+      "src": "10.10.20.23",
+      "dst": "10.10.20.40",
+      "first": "2026-12-09 09:05:00",
+      "last": "2026-12-09 09:05:07",
+      "detail": "200 ports probed in 8.0s; answered SYN-ACK: [22, 80, 135, 139, 445, 3389]",
+      "sources": [
+        "zeek-behaviour",
+        "suricata"
+      ],
+      "reasons": [
+        "confirmed by 2 independent sources"
+      ],
+      "metrics": {
+        "ports": 200,
+        "seconds": 8.0,
+        "open": [
+          22,
+          80,
+          135,
+          139,
+          445,
+          3389
+        ]
+      },
+      "zeek_uids": [
+        "CgcPDu1cBhRdeXeqof",
+        "Cd3WtWEmBaJNW5R7b",
+        "CUp34p3ODiJUiNTJii",
+        "CorTqM11r2jAayw8Hl",
+        "CisrPN1i17ARbYopaa",
+        "CaTWPW2p9u33ThD5Uc",
+        "CQcZyb4pziojSigmba",
+        "Cw44Hg2V5oFyFN5rQ8",
+        "ClDLV43co3XIaz5KXd",
+        "CNfubw3BBosIYu4uZ7",
+        "CY1YUsqv1uPNmk6m5",
+        "CHESqo4Ltgqo853Qce",
+        "CbkKwg0RaJinset12",
+        "CryQLo3lBUW0nzfyZh",
+        "CDIcYd4KFFkNxO8eS7",
+        "CbkNmFhnHPhmiQo7k",
+        "CB0Orj2ezPG5B4v25d",
+        "CIm296HzXB9gcoswk",
+        "CIzNID4RIoVi9qNaih",
+        "CjlOMJ3JggxD6CgKve"
+      ],
+      "suricata_alerts": [
+        {
+          "time": "2026-12-09T09:05:01.960000+0000",
+          "sid": 9000001,
+          "signature": "NSMLAB internal TCP SYN scan (>=50 SYN in 20s from one source)",
+          "flow": "10.10.20.23:61049 -> 10.10.20.40:227"
+        }
+      ],
+      "zeek_notices": []
+    },
+    {
+      "id": "INC-005",
+      "severity": "medium",
+      "scenario": "S4",
+      "title": "Credentials over cleartext HTTP",
+      "technique": "T1552",
+      "src": "10.10.20.31",
+      "dst": "10.10.20.40:80",
+      "first": "2026-12-09 09:17:00",
+      "last": "2026-12-09 09:17:00",
+      "detail": "user 'svc_report' sent HTTP Basic credentials to legacy-app.lab.test/admin/reports",
+      "sources": [
+        "zeek-behaviour",
+        "suricata",
+        "zeek-notice"
+      ],
+      "reasons": [
+        "confirmed by 3 independent sources"
+      ],
+      "metrics": {
+        "username": "svc_report"
+      },
+      "zeek_uids": [
+        "CStkV2364qtgW3WDph"
+      ],
+      "suricata_alerts": [
+        {
+          "time": "2026-12-09T09:17:00.017000+0000",
+          "sid": 9000004,
+          "signature": "NSMLAB HTTP Basic authentication over cleartext HTTP",
+          "flow": "10.10.20.31:53001 -> 10.10.20.40:80"
+        }
+      ],
+      "zeek_notices": [
+        {
+          "time": "2026-12-09 09:17:00",
+          "note": "NSMLab::Cleartext_HTTP_Basic_Auth",
+          "msg": "HTTP Basic credentials sent in cleartext to 10.10.20.40:80/tcp"
+        }
+      ]
+    }
+  ],
+  "alert_signatures": [
+    {
+      "signature": "NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "count": 21
+    },
+    {
+      "signature": "NSMLAB internal TCP SYN scan (>=50 SYN in 20s from one source)",
+      "count": 1
+    },
+    {
+      "signature": "NSMLAB long base32 DNS labels, possible DNS tunnelling (>=10 in 60s)",
+      "count": 1
+    },
+    {
+      "signature": "NSMLAB HTTP Basic authentication over cleartext HTTP",
+      "count": 1
+    },
+    {
+      "signature": "NSMLAB large outbound transfer (>1 MB sent by internal client)",
+      "count": 1
+    }
+  ],
+  "unmatched_alerts": [],
+  "traffic_classes": [
+    {
+      "service": "unknown/tcp",
+      "connections": 200,
+      "bytes": 0,
+      "internal_only": 200
+    },
+    {
+      "service": "dns",
+      "connections": 80,
+      "bytes": 11200,
+      "internal_only": 80
+    },
+    {
+      "service": "http",
+      "connections": 52,
+      "bytes": 3159627,
+      "internal_only": 31
+    },
+    {
+      "service": "ssl",
+      "connections": 10,
+      "bytes": 1050,
+      "internal_only": 0
+    }
+  ],
+  "timeline": [
+    {
+      "source": "nsmlab",
+      "host": "10.10.20.23",
+      "event": "INC-004 Port scan (medium)",
+      "dst": "10.10.20.40",
+      "time": "2026-12-09 09:05:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.23",
+      "event": "[9000001] NSMLAB internal TCP SYN scan (>=50 SYN in 20s from one source)",
+      "dst": "10.10.20.40:227",
+      "time": "2026-12-09 09:05:01"
+    },
+    {
+      "source": "nsmlab",
+      "host": "10.10.20.15",
+      "event": "INC-001 Beaconing to external host (critical)",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:06:59"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:06:59"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:08:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:09:02"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:10:02"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:11:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:12:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:13:01"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:13:58"
+    },
+    {
+      "source": "nsmlab",
+      "host": "10.10.20.15",
+      "event": "INC-002 DNS tunnelling (critical)",
+      "dst": "exfil-lab.test",
+      "time": "2026-12-09 09:15:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:15:02"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000003] NSMLAB long base32 DNS labels, possible DNS tunnelling (>=10 in 60s)",
+      "dst": "10.10.20.2:53",
+      "time": "2026-12-09 09:15:13"
+    },
+    {
+      "source": "zeek notice",
+      "host": "10.10.20.15",
+      "event": "NSMLab::DNS_Tunnel_Suspected: 10 DNS queries with a first label of >= 40 characters to exfil-lab.test",
+      "dst": "10.10.20.2",
+      "time": "2026-12-09 09:15:13"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:15:58"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:16:58"
+    },
+    {
+      "source": "zeek notice",
+      "host": "10.10.20.31",
+      "event": "NSMLab::Cleartext_HTTP_Basic_Auth: HTTP Basic credentials sent in cleartext to 10.10.20.40:80/tcp",
+      "dst": "10.10.20.40",
+      "time": "2026-12-09 09:17:00"
+    },
+    {
+      "source": "nsmlab",
+      "host": "10.10.20.31",
+      "event": "INC-005 Credentials over cleartext HTTP (medium)",
+      "dst": "10.10.20.40:80",
+      "time": "2026-12-09 09:17:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.31",
+      "event": "[9000004] NSMLAB HTTP Basic authentication over cleartext HTTP",
+      "dst": "10.10.20.40:80",
+      "time": "2026-12-09 09:17:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:17:59"
+    },
+    {
+      "source": "nsmlab",
+      "host": "10.10.20.15",
+      "event": "INC-003 Large upload to external host (critical)",
+      "dst": "198.51.100.200:80",
+      "time": "2026-12-09 09:18:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.200:80",
+      "time": "2026-12-09 09:18:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000005] NSMLAB large outbound transfer (>1 MB sent by internal client)",
+      "dst": "198.51.100.200:80",
+      "time": "2026-12-09 09:18:00"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:18:59"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:20:02"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:20:59"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:22:02"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:23:02"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:24:01"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:25:02"
+    },
+    {
+      "source": "suricata",
+      "host": "10.10.20.15",
+      "event": "[9000002] NSMLAB known C2 user-agent (LabBeacon) to external host",
+      "dst": "198.51.100.77:8080",
+      "time": "2026-12-09 09:26:01"
+    }
+  ]
+}

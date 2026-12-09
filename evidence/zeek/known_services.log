@@ -1,0 +1,12 @@
+{"ts":1796806833.88393,"host":"10.10.20.80","port_num":80,"port_proto":"tcp","service":["HTTP"]}
+{"ts":1796806840.88393,"host":"203.0.113.10","port_num":443,"port_proto":"tcp","service":["SSL"]}
+{"ts":1796806891.091166,"host":"10.10.20.2","port_num":53,"port_proto":"udp","service":["DNS"]}
+{"ts":1796807219.01988,"host":"198.51.100.77","port_num":8080,"port_proto":"tcp","service":["HTTP"]}
+{"ts":1796807105.16,"host":"10.10.20.40","port_num":22,"port_proto":"tcp","service":[""]}
+{"ts":1796807105.56,"host":"10.10.20.40","port_num":80,"port_proto":"tcp","service":[""]}
+{"ts":1796807106.24,"host":"10.10.20.40","port_num":135,"port_proto":"tcp","service":[""]}
+{"ts":1796807106.28,"host":"10.10.20.40","port_num":139,"port_proto":"tcp","service":[""]}
+{"ts":1796807120.185544,"host":"10.10.20.40","port_num":3389,"port_proto":"tcp","service":[""]}
+{"ts":1796807120.185544,"host":"10.10.20.40","port_num":445,"port_proto":"tcp","service":[""]}
+{"ts":1796807820.0085,"host":"10.10.20.40","port_num":80,"port_proto":"tcp","service":["HTTP"]}
+{"ts":1796807880.0085,"host":"198.51.100.200","port_num":80,"port_proto":"tcp","service":["HTTP"]}

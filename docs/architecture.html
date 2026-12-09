@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0B1220;font-family:Inter,"Segoe UI",sans-serif;color:#E6EDF3}
+.wrap{width:1500px;padding:36px 40px}h1{font-size:28px;margin:0 0 4px}.sub{color:#8B9BB0;margin-bottom:26px}
+.row{display:flex;align-items:center;gap:18px}.box{background:#121B2B;border:1px solid #22314A;border-radius:12px;padding:16px 18px}
+.box h3{margin:0 0 6px;font-size:17px}.box p{margin:2px 0;color:#8B9BB0;font-size:14px}.arrow{color:#4FB3FF;font-size:30px}
+.tool{border-color:#4FB3FF}.out{border-color:#30A46C}.col{display:flex;flex-direction:column;gap:14px}.tag{display:inline-block;font-size:12px;color:#4FB3FF;border:1px solid #22314A;border-radius:999px;padding:1px 8px;margin:4px 4px 0 0}
+.legend{margin-top:22px;color:#8B9BB0;font-size:13px}
+</style></head><body><div class="wrap">
+<h1>network-security-monitoring-lab: architecture</h1><div class="sub">Diagram (conceptual). Every box runs for real in CI on each push: Suricata 7.0.17, Zeek 9.0.2, TShark 4.6.4 in containers / on the runner.</div>
+<div class="row">
+ <div class="col" style="width:250px">
+  <div class="box"><h3>Lab capture</h3><p>traffic/generate_pcap.py</p><p>deterministic, byte-identical in CI</p><p>benign + 5 scenarios, RFC1918 + RFC5737 addresses</p></div>
+ </div>
+ <div class="arrow">➜</div>
+ <div class="col" style="width:330px">
+  <div class="box tool"><h3>Suricata · lab rules</h3><p>5 custom rules (SID 9000001–5)</p><span class="tag">scan</span><span class="tag">C2 UA</span><span class="tag">DNS tunnel</span><span class="tag">cleartext auth</span><span class="tag">exfil</span></div>
+  <div class="box tool"><h3>Suricata · ET Open</h3><p>53,746 community rules, second opinion</p></div>
+  <div class="box tool"><h3>Zeek + nsmlab.zeek</h3><p>conn, dns, http, ssl logs (JSON)</p><p>notices: DNS_Tunnel_Suspected, Cleartext_HTTP_Basic_Auth</p></div>
+  <div class="box tool"><h3>TShark</h3><p>protocol hierarchy, conversations, display-filter counts</p></div>
+ </div>
+ <div class="arrow">➜</div>
+ <div class="col" style="width:330px">
+  <div class="box"><h3>nsmlab (Python)</h3><p>behaviour detections on Zeek logs: port scan, beaconing (interval CV), DNS tunnelling (label length, entropy), cleartext auth, large upload</p><p>correlation: Suricata alerts + Zeek notices by host, flow and time</p><p>host-level escalation (C2 + exfil chain)</p></div>
+ </div>
+ <div class="arrow">➜</div>
+ <div class="col" style="width:270px">
+  <div class="box out"><h3>Outputs</h3><p>findings.json</p><p>incident-report.md</p><p>dashboard.html</p></div>
+  <div class="box out"><h3>CI gate</h3><p>nsmlab check vs expected.json: every scenario detected and confirmed by the listed sources, no extra incidents</p></div>
+ </div>
+</div>
+<div class="legend">Blue: real security tools · green: artefacts and gates · all traffic is synthetic and never leaves the runner</div>
+</div></body></html>

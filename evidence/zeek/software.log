@@ -1,0 +1,7 @@
+{"ts":1796806833.88393,"host":"10.10.20.31","software_type":"HTTP::BROWSER","name":"Edge","version.major":131,"version.minor":0,"unparsed_version":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/131.0"}
+{"ts":1796806833.88843,"host":"10.10.20.80","host_p":80,"software_type":"HTTP::SERVER","name":"nginx","unparsed_version":"nginx"}
+{"ts":1796807219.01988,"host":"10.10.20.15","software_type":"HTTP::BROWSER","name":"<unknown browser>","unparsed_version":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) LabBeacon/1.0"}
+{"ts":1796807219.02438,"host":"198.51.100.77","host_p":8080,"software_type":"HTTP::SERVER","name":"nginx","unparsed_version":"nginx"}
+{"ts":1796807820.0085,"host":"10.10.20.31","software_type":"HTTP::BROWSER","name":"curl","version.major":8,"version.minor":5,"version.minor2":0,"unparsed_version":"curl/8.5.0"}
+{"ts":1796807820.013,"host":"10.10.20.40","host_p":80,"software_type":"HTTP::SERVER","name":"nginx","unparsed_version":"nginx"}
+{"ts":1796807881.158822,"host":"198.51.100.200","host_p":80,"software_type":"HTTP::SERVER","name":"nginx","unparsed_version":"nginx"}

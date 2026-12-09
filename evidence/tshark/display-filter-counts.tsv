@@ -1,0 +1,5 @@
+200	tcp.flags.syn==1 && tcp.flags.ack==0 && ip.src==10.10.20.23
+21	http.user_agent contains "LabBeacon"
+80	dns.qry.name contains "exfil-lab.test"
+1	http.authorization
+1	http.request.method=="POST" && ip.dst==198.51.100.200
