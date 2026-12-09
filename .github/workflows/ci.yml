@@ -23,6 +23,7 @@ jobs:
   nsm-pipeline:
     name: Suricata + Zeek on the lab capture
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     needs: test
     env:
       SURICATA_IMAGE: jasonish/suricata:7.0
@@ -65,8 +66,10 @@ jobs:
           sudo chown -R "$USER" output
           ls -la output/zeek
       - name: tshark statistics (Wireshark CLI)
+        timeout-minutes: 6
         run: |
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tshark > /dev/null
+          echo "wireshark-common wireshark-common/install-setuid boolean false" | sudo debconf-set-selections
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends tshark > /dev/null
           cp traffic/lab-capture.pcap /tmp/lab-capture.pcap && chmod 644 /tmp/lab-capture.pcap
           tshark -v | head -1 > output/tshark/version.txt
           tshark -r /tmp/lab-capture.pcap -q -z io,phs > output/tshark/protocol-hierarchy.txt
