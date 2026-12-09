@@ -1,0 +1,11 @@
+{
+  "comment": "What the lab capture must produce. CI fails if a scenario is missed or not confirmed by the listed sources.",
+  "max_extra_incidents": 0,
+  "incidents": [
+    {"scenario": "S1", "src": "10.10.20.23", "sources": ["zeek-behaviour", "suricata"]},
+    {"scenario": "S2", "src": "10.10.20.15", "sources": ["zeek-behaviour", "suricata"]},
+    {"scenario": "S3", "src": "10.10.20.15", "sources": ["zeek-behaviour", "suricata", "zeek-notice"]},
+    {"scenario": "S4", "src": "10.10.20.31", "sources": ["zeek-behaviour", "suricata", "zeek-notice"]},
+    {"scenario": "S5", "src": "10.10.20.15", "sources": ["zeek-behaviour", "suricata"]}
+  ]
+}

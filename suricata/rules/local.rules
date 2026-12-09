@@ -1,0 +1,17 @@
+# network-security-monitoring-lab: custom Suricata rules (SIDs 9000001-9000099 reserved for this lab)
+# Tested with Suricata 7 against traffic/lab-capture.pcap in CI. $HOME_NET = RFC1918 (Suricata default).
+
+# S1 - internal discovery: one host sending many bare SYNs to internal addresses
+alert tcp $HOME_NET any -> $HOME_NET any (msg:"NSMLAB internal TCP SYN scan (>=50 SYN in 20s from one source)"; flow:stateless; flags:S,12; threshold:type both, track by_src, count 50, seconds 20; classtype:attempted-recon; sid:9000001; rev:1; metadata:mitre_technique T1046, scenario S1;)
+
+# S2 / S5 - IOC rule: user-agent string reported for the lab C2 implant
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"NSMLAB known C2 user-agent (LabBeacon) to external host"; flow:established,to_server; http.user_agent; content:"LabBeacon/"; classtype:trojan-activity; sid:9000002; rev:1; metadata:mitre_technique T1071.001, scenario S2;)
+
+# S3 - DNS tunnelling: long base32-looking first label, repeated
+alert dns $HOME_NET any -> any any (msg:"NSMLAB long base32 DNS labels, possible DNS tunnelling (>=10 in 60s)"; dns.query; bsize:>60; pcre:"/^[a-z2-7]{40,}\./"; threshold:type both, track by_src, count 10, seconds 60; classtype:policy-violation; sid:9000003; rev:1; metadata:mitre_technique T1071.004, scenario S3;)
+
+# S4 - credentials in cleartext: HTTP Basic auth over plain HTTP
+alert http any any -> any any (msg:"NSMLAB HTTP Basic authentication over cleartext HTTP"; flow:established,to_server; http.header; content:"Authorization|3a 20|Basic "; nocase; classtype:policy-violation; sid:9000004; rev:1; metadata:mitre_technique T1552, scenario S4;)
+
+# S5 - large outbound transfer from an internal host
+alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:"NSMLAB large outbound transfer (>1 MB sent by internal client)"; flow:established,to_server; stream_size:client,>,1000000; threshold:type limit, track by_src, count 1, seconds 300; classtype:policy-violation; sid:9000005; rev:1; metadata:mitre_technique T1048, scenario S5;)

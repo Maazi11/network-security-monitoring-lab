@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>NSM lab dashboard</title>
+<style>
+:root{--bg:#0B1220;--panel:#121B2B;--line:#22314A;--text:#E6EDF3;--muted:#8B9BB0;--accent:#4FB3FF;--critical:#E5484D;--high:#F76B15;--medium:#F5A524;--low:#8B9BB0;--ok:#30A46C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:1400px;margin:0 auto;padding:24px}h1{font-size:26px;margin:0}h2{font-size:17px;margin:24px 0 10px}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.l{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.v{font-size:26px;font-weight:700}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}td.m{font:12px/1.4 Consolas,"DejaVu Sans Mono",monospace}
+.sev{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#111}.s-critical{background:var(--critical);color:#fff}.s-high{background:var(--high)}.s-medium{background:var(--medium)}.s-low{background:var(--low)}
+.bar{height:10px;background:var(--accent);border-radius:3px}.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-right:4px;color:var(--accent)}
+</style></head><body><main>
+<h1>Network security monitoring · lab capture</h1>
+<div class="muted">{{ d.tool }} · Suricata {{ d.suricata_version or "?" }} + Zeek {{ d.zeek_version or "?" }} · capture {{ d.capture or "?" }} · generated {{ d.generated }} · synthetic isolated-lab traffic</div>
+<div class="cards">
+<div class="card"><div class="l">Incidents</div><div class="v">{{ d.counts.incidents }}</div></div>
+<div class="card"><div class="l">Suricata alerts</div><div class="v">{{ d.counts.suricata_alerts }}</div></div>
+<div class="card"><div class="l">Zeek connections</div><div class="v">{{ d.counts.zeek_connections }}</div></div>
+<div class="card"><div class="l">DNS queries</div><div class="v">{{ d.counts.zeek_dns }}</div></div>
+<div class="card"><div class="l">HTTP requests</div><div class="v">{{ d.counts.zeek_http }}</div></div>
+<div class="card"><div class="l">Zeek notices</div><div class="v">{{ d.counts.zeek_notices }}</div></div>
+</div>
+<h2>Incidents (prioritised)</h2>
+<table id="incidents"><tr><th>ID</th><th>Severity</th><th>Incident</th><th>Source → destination</th><th>Evidence</th><th>ATT&amp;CK</th></tr>
+{% for i in d.incidents %}<tr><td class="m">{{ i.id }}</td><td><span class="sev s-{{ i.severity }}">{{ i.severity|upper }}</span></td>
+<td><b>{{ i.title }}</b><br><span class="muted">{{ i.detail }}</span>{% for r in i.reasons %}<br><span class="muted">↑ {{ r }}</span>{% endfor %}</td>
+<td class="m">{{ i.src }} → {{ i.dst }}<br><span class="muted">{{ i.first }}</span></td>
+<td>{% for s in i.sources %}<span class="tag">{{ s }}</span>{% endfor %}<br><span class="muted">{{ i.suricata_alerts|length }} alerts · {{ i.zeek_notices|length }} notices</span></td><td><span class="tag">{{ i.technique }}</span></td></tr>{% endfor %}
+</table>
+<div class="grid">
+<div><h2>Suricata alerts by signature</h2>
+<table id="signatures"><tr><th>Signature</th><th style="width:34%">Count</th></tr>
+{% for s in d.alert_signatures %}<tr><td>{{ s.signature }}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="width:{{ (s.count / top * 100)|round(0) }}%"></div>{{ s.count }}</div></td></tr>{% endfor %}
+</table></div>
+<div><h2>Traffic classification (Zeek service)</h2>
+<table id="traffic"><tr><th>Service</th><th>Conns</th><th>Bytes</th></tr>
+{% for t in d.traffic_classes %}<tr><td>{{ t.service }}</td><td>{{ t.connections }}</td><td class="m">{{ "{:,}".format(t.bytes) }}</td></tr>{% endfor %}
+</table></div></div>
+{% if d.et_open is defined %}<h2>Second opinion: Emerging Threats Open ruleset ({{ d.et_open_rules }} rules)</h2>
+<table id="etopen"><tr><th>ET Open signature</th><th>Alerts</th></tr>
+{% for s in d.et_open %}<tr><td>{{ s.signature }}</td><td>{{ s.count }}</td></tr>{% else %}<tr><td colspan="2" class="muted">no ET Open alerts</td></tr>{% endfor %}
+</table>{% endif %}
+<h2>Timeline</h2>
+<table id="timeline"><tr><th>Time (UTC)</th><th>Source</th><th>Host</th><th>Event</th><th>Destination</th></tr>
+{% for r in d.timeline %}<tr><td class="m">{{ r.time }}</td><td>{{ r.source }}</td><td class="m">{{ r.host }}</td><td>{{ r.event }}</td><td class="m">{{ r.dst }}</td></tr>{% endfor %}
+</table>
+</main></body></html>
