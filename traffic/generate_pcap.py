@@ -106,18 +106,24 @@ def tcp_session(p: Pcap, t, c, cport, s, sport, request: bytes, response: bytes,
     t += rtt * 2
     cs += 1
     ss += 1
-    for i in range(0, len(request), 1400):
+    for n, i in enumerate(range(0, len(request), 1400), 1):
         seg = request[i:i + 1400]
         t += 0.0005
         p.tcp(t, c, cport, s, sport, cs, ss, PSH | ACK, seg)
         cs += len(seg)
+        if n % 20 == 0:                       # receiver ACKs well inside its 64 KB window
+            t += 0.0002
+            p.tcp(t, s, sport, c, cport, ss, cs, ACK)
     t += rtt
     p.tcp(t, s, sport, c, cport, ss, cs, ACK)
-    for i in range(0, len(response), 1400):
+    for n, i in enumerate(range(0, len(response), 1400), 1):
         seg = response[i:i + 1400]
         t += 0.0005
         p.tcp(t, s, sport, c, cport, ss, cs, PSH | ACK, seg)
         ss += len(seg)
+        if n % 20 == 0:
+            t += 0.0002
+            p.tcp(t, c, cport, s, sport, cs, ss, ACK)
     t += rtt
     p.tcp(t, c, cport, s, sport, cs, ss, ACK)
     p.tcp(t + 0.001, c, cport, s, sport, cs, ss, FIN | ACK)
