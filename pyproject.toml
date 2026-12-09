@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "network-security-monitoring-lab"
 version = "0.1.0"
 description = "Suricata + Zeek network security monitoring lab: custom IDS rules, Zeek detections, correlated incidents and reports."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 authors = [{name = "Muhammad Maaz Bin Iftikhar"}]
 requires-python = ">=3.10"
 dependencies = ["Jinja2>=3.1"]

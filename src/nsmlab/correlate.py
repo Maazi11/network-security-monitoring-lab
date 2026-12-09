@@ -10,6 +10,7 @@ from .logs import Evidence, eve_time, is_internal
 BASE = {"S1": 2, "S2": 3, "S3": 3, "S4": 2, "S5": 3}          # 1 low .. 4 critical
 NAMES = {1: "low", 2: "medium", 3: "high", 4: "critical"}
 WINDOW = 120.0
+NOTICE_SCENARIO = {"NSMLab::DNS_Tunnel_Suspected": "S3", "NSMLab::Cleartext_HTTP_Basic_Auth": "S4"}
 
 
 @dataclass
@@ -51,7 +52,8 @@ def correlate(ev: Evidence, findings: list[Finding] | None = None) -> tuple[list
             if _matches_alert(f, a):
                 inc.alerts.append(a)
                 used.add(i)
-        inc.notices = [x for x in ev.z("notice") if x.get("src") == f.src and f.first - WINDOW <= x["ts"] <= f.last + WINDOW]
+        inc.notices = [x for x in ev.z("notice") if x.get("src") == f.src and NOTICE_SCENARIO.get(x.get("note")) == f.scenario
+                       and f.first - WINDOW <= x["ts"] <= f.last + WINDOW]
         if inc.alerts:
             inc.sources.append("suricata")
         if inc.notices:

@@ -88,7 +88,7 @@ jobs:
         if: always()
         run: |
           tar czf /tmp/evidence.tgz output
-          echo "EVIDENCE-BEGIN"; base64 -w0 /tmp/evidence.tgz; echo; echo "EVIDENCE-END"
+          echo "EVIDENCE-BEGIN"; base64 -w 3000 /tmp/evidence.tgz; echo "EVIDENCE-END"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -116,3 +116,12 @@ def test_capture_checksums_valid():
     spec.loader.exec_module(val)
     n, bad, protos = val.validate(ROOT / "traffic" / "lab-capture.pcap")
     assert bad == 0 and n > 3000 and protos["udp"] == 160
+
+
+def test_notices_attach_only_to_their_scenario():
+    conns = [conn(f"B{i}", "10.0.0.5", "198.51.100.7", 8080, T + i * 60) for i in range(10)]
+    dns = [{"uid": f"D{i}", "ts": T + 100 + i, "id.orig_h": "10.0.0.5", "query": "a" * 45 + f".{i}.t.evil.test", "qtype_name": "TXT"} for i in range(12)]
+    notice = {"ts": T + 110, "note": "NSMLab::DNS_Tunnel_Suspected", "src": "10.0.0.5", "msg": "x"}
+    incidents, _ = correlate(Evidence(zeek={"conn": conns, "dns": dns, "notice": [notice]}))
+    by = {i.finding.scenario: i for i in incidents}
+    assert by["S3"].notices == [notice] and by["S2"].notices == []
