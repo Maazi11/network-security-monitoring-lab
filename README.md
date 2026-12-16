@@ -2,11 +2,7 @@
 
 [![CI](https://github.com/Maazi11/network-security-monitoring-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Maazi11/network-security-monitoring-lab/actions/workflows/ci.yml)
 
-A network security monitoring (NSM) pipeline built on the tools SOC teams actually run: **Suricata** for
-signature detection, **Zeek** for protocol logs, **TShark** for packet-level checks. My Python layer turns
-their output into prioritised incidents. On every push, CI regenerates a lab capture, runs Suricata 7.0.17
-(my rules + 53,746 Emerging Threats Open rules), Zeek 9.0.2 and TShark 4.6.4 in containers, and fails if any
-attack scenario goes undetected.
+**A beacon that phones home every 60 seconds gets through a firewall, and no public IDS signature knows it. On my lab capture, 53,746 Emerging Threats Open rules raised one alert, and it wasn't the C2.** This lab runs **Suricata 7.0.17**, **Zeek 9.0.2** and **TShark 4.6.4** for real in CI and correlates signatures with behaviour (timing regularity, DNS entropy, upload volume). It finds all five attack scenarios and escalates the host that shows a full C2 → DNS tunnel → exfiltration chain.
 
 ![Dashboard](screenshots/dashboard-overview.png)
 
@@ -76,6 +72,9 @@ pytest          # 18 tests, 5 of them on the archived real tool output
 Open `output/report/dashboard.html`, or open the capture in Wireshark with the filters in
 `evidence/tshark/display-filter-counts.tsv`.
 
+## Where this was verified
+On GitHub Actions runners (ubuntu-24.04): Suricata, Zeek and TShark run in their official containers on every push. The archived run is 48368153108 (see `evidence/SOURCE.txt`). The capture is **traffic I generated** with a documented, seeded generator (no real hosts or users). Not run on my PC.
+
 ## Security considerations
 - Synthetic traffic only; no real hosts, no malware, nothing leaves the runner.
 - The cleartext-credential scenario contains a fake lab password in the pcap (that is the point of S4). Reports
@@ -89,6 +88,12 @@ Open `output/report/dashboard.html`, or open the capture in Wireshark with the f
   behaviour-based counterpart.
 - No TLS decryption: encrypted C2 would only show in Zeek metadata (SNI, JA3/JA4, timing).
 - Not yet run on traffic from my home lab; that is planned once the Wazuh/Windows lab is up.
+
+## What I would do next
+1. Beacons with heavy jitter: the benign HTTPS flow scored CV 0.162, just above my 0.15 cut-off, so I want to measure where the check breaks.
+2. JA3/JA4 TLS fingerprints for encrypted C2.
+3. Ship Zeek and Suricata output into a Wazuh manager (as in my wazuh-ad-attack-detection repo) for one SIEM view.
+4. Run the pipeline on a public, licensed malware-traffic capture.
 
 ## Project layout
 ```
