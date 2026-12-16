@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Maazi11/network-security-monitoring-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Maazi11/network-security-monitoring-lab/actions/workflows/ci.yml)
 
-**A beacon that phones home every 60 seconds gets through a firewall, and no public IDS signature knows it. On my lab capture, 53,746 Emerging Threats Open rules raised one alert, and it wasn't the C2.** This lab runs **Suricata 7.0.17**, **Zeek 9.0.2** and **TShark 4.6.4** for real in CI and correlates signatures with behaviour (timing regularity, DNS entropy, upload volume). It finds all five attack scenarios and escalates the host that shows a full C2 → DNS tunnel → exfiltration chain.
+**A custom beacon that phones home every 60 seconds gets through a firewall, and no public IDS signature can know it. On my lab capture, 53,746 Emerging Threats Open rules raised one alert, and it wasn't the C2.** This lab runs **Suricata 7.0.17**, **Zeek 9.0.2** and **TShark 4.6.4** for real in CI and correlates signatures with behaviour (timing regularity, DNS entropy, upload volume). It finds all five attack scenarios and escalates the host that shows a full C2 → DNS tunnel → exfiltration chain.
 
 ![Dashboard](screenshots/dashboard-overview.png)
 
